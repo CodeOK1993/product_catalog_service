@@ -1,0 +1,16 @@
+
+services:
+  spanner-emulator:
+    image: gcr.io/cloud-spanner-emulator/emulator:latest
+    container_name: spanner-emulator
+    ports:
+      - "9010:9010"   # gRPC
+      - "9020:9020"   # REST/HTTP
+    environment:
+      - SPANNER_EMULATOR_HOST=localhost:9010
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9020/v1/projects"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
